@@ -63,7 +63,10 @@ export function WorkCard({
                 ? '(min-width: 1152px) 720px, (min-width: 768px) 66vw, 100vw'
                 : '(min-width: 1152px) 360px, (min-width: 768px) 33vw, 100vw'
             }
-            className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+            className={cn(
+              'object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none',
+              study.screenshot.focus === 'center' ? 'object-top' : 'object-left-top'
+            )}
           />
         </div>
       </div>

@@ -57,9 +57,10 @@ export default function HomePage() {
             Hi, I&apos;m Amirul. I&apos;m a software engineer in Malaysia.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-pretty text-muted sm:text-xl">
-            I co-founded <strong className="font-medium text-fg">Certava</strong>, an AI platform for ISO compliance. I
-            build <strong className="font-medium text-fg">Kirabaki</strong>, a WhatsApp bot in a pilot with KatalogKu
-            sellers. It uses an LLM to record sales from Malay messages, receipt photos and voice notes. I also build{' '}
+            I co-founded <strong className="font-medium text-fg">Certava</strong>, an ISO intelligence platform that
+            shows what&apos;s missing before the audit. I build{' '}
+            <strong className="font-medium text-fg">Kirabaki</strong>, a WhatsApp bot in a pilot with KatalogKu sellers.
+            It uses an LLM to record sales from Malay messages, receipt photos and voice notes. I also build{' '}
             <strong className="font-medium text-fg">KatalogKu</strong>, a free online catalog that sends orders to
             WhatsApp.
           </p>

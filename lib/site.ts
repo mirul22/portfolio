@@ -6,7 +6,7 @@ export const siteConfig = {
   legalName: 'Muhammad Amirul Ikmal Bin Mohd Ridzwan',
   title: 'Amirul Ikmal, software engineer in Malaysia',
   description:
-    'I am Amirul Ikmal, a software engineer in Malaysia who builds LLM products. I co-founded Certava, an AI platform for ISO compliance, and I build Kirabaki and KatalogKu. Open to senior and lead engineering roles in Malaysia, remote, or overseas.',
+    'I am Amirul Ikmal, a software engineer in Malaysia who builds LLM products. I co-founded Certava, an ISO intelligence platform, and I build Kirabaki and KatalogKu. Open to senior and lead engineering roles in Malaysia, remote, or overseas.',
   locale: 'en',
   country: 'Malaysia',
   email: 'amirulikmal.biz@gmail.com',

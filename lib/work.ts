@@ -42,7 +42,12 @@ export interface CaseStudy {
   /** One sourced sentence for cards, the resume and llms.txt. Omit when there is nothing verified. */
   impact?: string;
   next: string[];
-  screenshot: { src: string; alt: string; caption: string };
+  screenshot: {
+    src: string;
+    alt: string;
+    caption: string;
+    /** Card crop. Centered heroes should use `center`. */ focus?: 'left' | 'center';
+  };
   audience: string;
   language: string;
 }
@@ -52,11 +57,11 @@ export const caseStudies: CaseStudy[] = [
     slug: 'certava',
     name: 'Certava',
     url: 'https://certava.ai',
-    tagline: 'AI platform for ISO compliance',
+    tagline: "Shows what's missing before the audit",
     outcome:
-      'Certava shows quality teams where they stand on ISO 9001, 14001 and 45001: which clauses, risks, controls and evidence are covered, weak or missing.',
+      "Certava reads your procedures and records against their requirements, and shows what's missing before the audit. It supports ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018.",
     summary:
-      'Certava is an AI platform for ISO intelligence and compliance. It runs gap analysis against ISO standards, drafts SOPs, keeps a risk register and produces PDF and DOCX reports, using Google Gemini and OpenAI. Secured about RM100k in Cradle Fund funding.',
+      'Certava is an ISO intelligence platform. It reads the procedures and records a team already has, shows what is missing before the audit, and supports ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018. Secured about RM100k in Cradle Fund funding.',
     role: 'Technical Co-Founder',
     timeline: '2024 to now',
     status: 'Live',
@@ -74,12 +79,12 @@ export const caseStudies: CaseStudy[] = [
       'Tailwind CSS',
     ],
     problem: [
-      'ISO work is mostly documents. Someone has to read the policies, match them to each clause, write SOPs and keep the risk register current, usually in spreadsheets and folders.',
-      'Management and auditors need a clear answer to one question: are we ready, and if not, where are the gaps?',
+      'A tracker can say complete while the auditor would not. A file on record is not the same as proof.',
+      'The gap often turns up in the week of the audit, when there is no time to find the record or reassign the work.',
     ],
     constraints: [
-      'The output has to be a document people can hand over, so PDF and DOCX export was needed from the start.',
-      'Risk entries need to fit the customer’s industry. Generic text is no use to a quality team.',
+      'A quote is shown only when it comes from the uploaded document word for word.',
+      'Review and approval are two different people, and each step keeps a name and a date.',
       'It is a B2B product, so subscriptions and billing had to work on day one.',
     ],
     myRole: [
@@ -87,17 +92,18 @@ export const caseStudies: CaseStudy[] = [
       'I designed the pipelines that do the gap analysis, draft SOPs and fill the risk register.',
     ],
     approach: [
-      'The app is Next.js 15 and React 19 with Radix UI, on top of MongoDB through Mongoose.',
-      'Customers upload their documents. Certava parses them, then Gemini and OpenAI models compare them against the chosen ISO standard, draft SOPs and suggest risk register entries.',
-      'Results come out as PDF and DOCX reports. Stripe handles subscriptions.',
+      'Upload the procedure and the records behind it. Certava takes PDF, DOCX, XLSX, CSV or TXT as they are today.',
+      'It shows what those documents prove and what is missing. Each gap names its clause and quotes the document word for word.',
+      'Each gap goes to its owner, with the record that would close it.',
+      'A reviewer and a different approver sign off. Each step is recorded with a name and a date.',
     ],
     architecture: [
       { label: 'Browser', detail: 'Next.js 15, React 19, Radix UI' },
       { label: 'App and API routes', detail: 'TypeScript, auth, workflow steps' },
       { label: 'Document parsing', detail: 'Uploaded policies and evidence' },
-      { label: 'LLM calls', detail: 'Gemini and OpenAI: gap analysis, SOPs, risks' },
+      { label: 'LLM calls', detail: 'Gemini and OpenAI: read records against the clauses' },
       { label: 'MongoDB', detail: 'Organisations, assessments, risks' },
-      { label: 'Output', detail: 'PDF and DOCX reports, Stripe billing' },
+      { label: 'Output', detail: 'Gaps, evidence and approvals in the workspace. Stripe billing' },
     ],
     // TODO(owner): confirm these read as your actual reasoning.
     decisions: [
@@ -121,9 +127,10 @@ export const caseStudies: CaseStudy[] = [
     // TODO(owner): add what is next for Certava.
     next: [],
     screenshot: {
-      src: '/work/certava.jpg',
-      alt: 'Certava landing page with the headline “ISO Intelligence for Continuous Readiness” and a Book a demo button.',
-      caption: 'certava.ai, November 2026.',
+      src: '/work/certava.webp',
+      alt: 'Certava landing page. The headline reads "Your tracker says complete, but your auditor may not." An Evidence Locker shows a supplier certificate and a gap: the certificate does not cover the parts you buy.',
+      caption: 'certava.ai, December 2026.',
+      focus: 'center',
     },
     audience: 'Quality, compliance and risk teams',
     language: 'en',
