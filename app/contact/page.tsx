@@ -6,7 +6,8 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: 'Contact',
-  description: 'Email Amirul Ikmal or book a 30-minute call. Open to full-time and contract work, remote.',
+  description:
+    'Email Amirul Ikmal or book a 30-minute call. Open to senior and lead engineering roles, in Malaysia, remote, or overseas.',
   path: '/contact',
 });
 
@@ -61,7 +62,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in touch"
-        description={`${about.availability}. I am based in ${about.location}. Email is the quickest way to reach me.`}
+        description={`${about.availability}. ${about.seeking} I am based in ${about.location}. Email is the quickest way to reach me.`}
       />
       <Container className="py-16 sm:py-20">
         <h2 className="sr-only">Ways to reach me</h2>

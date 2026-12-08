@@ -12,7 +12,7 @@ export function GET() {
     '',
     `> ${siteConfig.description}`,
     '',
-    `Full name: ${siteConfig.legalName}. Location: ${about.location}. ${about.availability}.`,
+    `Full name: ${siteConfig.legalName}. Location: ${about.location}. ${about.availability}. ${about.seeking}`,
     `Contact: ${siteConfig.email} · Book a call: ${siteConfig.bookingUrl}`,
     `Profiles: ${siteConfig.socials.map((s) => `${s.label} ${s.href}`).join(' · ')}`,
     '',

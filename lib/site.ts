@@ -6,11 +6,13 @@ export const siteConfig = {
   legalName: 'Muhammad Amirul Ikmal Bin Mohd Ridzwan',
   title: 'Amirul Ikmal, software engineer in Malaysia',
   description:
-    'I am Amirul Ikmal, a software engineer in Malaysia who builds LLM products. I co-founded Certava, an AI platform for ISO compliance, work at Vorto, and build Kirabaki and KatalogKu for small sellers.',
+    'I am Amirul Ikmal, a software engineer in Malaysia who builds LLM products. I co-founded Certava, an AI platform for ISO compliance, and I build Kirabaki and KatalogKu. Open to senior and lead engineering roles in Malaysia, remote, or overseas.',
   locale: 'en',
   country: 'Malaysia',
   email: 'amirulikmal.biz@gmail.com',
-  bookingUrl: 'https://calendly.com/amirulikmal-biz/30min',
+  // The old event https://calendly.com/amirulikmal-biz/30min returns Calendly's 404.
+  // This is the live 30-minute intro call, which shows open times.
+  bookingUrl: 'https://calendly.com/mirul22/introwithme',
   // Generated from /resume by `npm run resume:pdf`; regenerate after changing resume content.
   resumePdf: { href: '/amirul-ikmal-resume.pdf', filename: 'Amirul-Ikmal-Resume.pdf' },
   sourceUrl: 'https://github.com/mirul22/portfolio',
