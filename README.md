@@ -52,7 +52,7 @@ Content rules:
 - [ ] Kirabaki: start date, which LLM/provider does the parsing, where records are stored, your role, roadmap.
 - [ ] KatalogKu: confirm solo build, roadmap.
 - [ ] Certava: roadmap; confirm the decision and trade-off wording.
-- [ ] Confirm the Vorto role is still current (`lib/portfolioData.ts`).
+- Vorto ended on 7 December 2026 and is shown as Jun 2024 – Dec 2026. Do not describe the exit as a layoff or a restructuring.
 - [ ] soskod.com returns 403 to crawlers; fix the site, then add `companyUrl` back.
 - [ ] FounderWorkflow: confirm your role and description.
 - [ ] Finish the two draft posts in `content/writing/` and set `draft: false` to turn on the Writing section.

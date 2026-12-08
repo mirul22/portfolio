@@ -49,10 +49,13 @@ export interface SideProject {
 export const about = {
   name: 'Amirul Ikmal',
   location: 'Malaysia',
-  availability: 'Open to full-time and contract work, remote',
+  availability: 'Open to new opportunities',
+  // Shown with availability on the home page, contact page, resume and call-to-action.
+  seeking:
+    'Senior or lead roles in full-stack, backend, applied AI, or forward-deployed engineering. Malaysia, remote, or overseas, including US hours.',
   bio: [
-    "Software engineer in Malaysia with 9 years of shipping production systems, now focused on AI and LLM products. I co-founded Certava, an AI tool that shows companies how close they are to ISO 9001, 14001 and 45001, backed by about RM100k from Cradle Fund. On my own I built KatalogKu, a WhatsApp ordering catalog used by 162 sellers with RM18k+ in sales, and Kirabaki, a Malay WhatsApp bot that turns texts, receipt photos and voice notes into bookkeeping. By day I work on backend services and AI automation for Vorto's real-time logistics platform. Before that I spent years on government and enterprise systems, from SKMM's online exams to a passport and visa system used at 7 Myanmar embassies.",
-    'Today I am Technical Co-Founder of Certava, an AI platform for ISO compliance, and a software engineer at Vorto, where I have made more than 2,100 code contributions since 2024 on a real-time logistics platform.',
+    "Software engineer in Malaysia with 9 years of shipping production systems, now focused on AI and LLM products. I co-founded Certava, an AI tool that shows companies how close they are to ISO 9001, 14001 and 45001, backed by about RM100k from Cradle Fund. On my own I built KatalogKu, a WhatsApp ordering catalog used by 162 sellers with RM18k+ in sales, and Kirabaki, a Malay WhatsApp bot that turns texts, receipt photos and voice notes into bookkeeping. I built backend services and AI automation, including MCP, for Vorto until December 2026. Before that I spent years on government and enterprise systems, from SKMM's online exams to a passport and visa system used at 7 Myanmar embassies.",
+    'Today I am Technical Co-Founder of Certava, an ISO intelligence platform. At Vorto, from June 2024 to December 2026, I made more than 2,100 code contributions on a real-time logistics platform.',
     'Outside of that I build two products for small sellers in Malaysia who already do business on WhatsApp. Kirabaki is a WhatsApp bot in a pilot with KatalogKu sellers. An LLM turns Malay messages, receipt photos and voice notes into sales entries. KatalogKu is a free product catalog used by 162 Malaysian sellers, with 1,500+ products, 726 orders and RM18k+ in completed sales so far (Nov 2026).',
     'Most of my work is in Go, TypeScript and PHP. The AI work is the Certava clause mapping and gap reports, and Kirabaki parsing sales from WhatsApp. I care about reliability and getting the data right.',
   ],
@@ -104,16 +107,16 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    // TODO(owner): confirm this role is still current.
+    // Left on 7 December 2026. Shown as Dec 2026. Do not describe the exit as a layoff or a restructuring.
     title: 'Software Engineer',
     company: 'Vorto',
     place: 'Denver, Colorado, United States · Remote',
-    date: 'Jun 2024 – Present',
+    date: 'Jun 2024 – Dec 2026',
     type: 'Full-time',
     bullets: [
-      'Made 2,100+ code contributions since 2024 on a real-time logistics SaaS platform.',
+      'Built backend services and AI automation, including MCP, for a real-time logistics platform. 2,100+ contributions.',
       'Designed backend microservices to make the system more resilient and keep data consistent.',
-      'Work with other teams on continuous deployment.',
+      'Worked with other teams on continuous deployment.',
     ],
   },
   {
@@ -234,6 +237,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       'Gemini and OpenAI clause mapping and gap reports (Certava)',
       'LLM parsing of Malay WhatsApp messages, receipt photos and voice notes into sales entries (Kirabaki)',
+      'MCP and AI automation (Vorto)',
     ],
   },
   {

@@ -29,7 +29,11 @@ const proof = [
     detail: 'Government and corporate systems, plus Certava, Kirabaki and KatalogKu',
   },
   // github.com/Amirul-Vorto contribution graph incl. private: 686 (2024, from ~June) + 1,050 (2025) + 423 (2026 to Nov) = 2,159.
-  { value: '2,100+', label: 'Code contributions at Vorto since 2024', detail: 'From my work GitHub account' },
+  {
+    value: '2,100+',
+    label: 'Code contributions at Vorto',
+    detail: 'From my work GitHub account, counted through Nov 2026',
+  },
   { value: '2017', label: 'Writing software since', detail: 'First job: the VIBES system for JHEV' },
 ];
 
@@ -53,10 +57,10 @@ export default function HomePage() {
             Hi, I&apos;m Amirul. I&apos;m a software engineer in Malaysia.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-pretty text-muted sm:text-xl">
-            I co-founded <strong className="font-medium text-fg">Certava</strong>, an AI platform for ISO compliance,
-            and I work as a software engineer at <strong className="font-medium text-fg">Vorto</strong>. In my own time
-            I build <strong className="font-medium text-fg">Kirabaki</strong>, a WhatsApp bot in a pilot with KatalogKu
-            sellers. It uses an LLM to record sales from Malay messages, receipt photos and voice notes. I also build{' '}
+            I co-founded <strong className="font-medium text-fg">Certava</strong>, an ISO intelligence platform that
+            shows what&apos;s missing before the audit. I build{' '}
+            <strong className="font-medium text-fg">Kirabaki</strong>, a WhatsApp bot in a pilot with KatalogKu sellers.
+            It uses an LLM to record sales from Malay messages, receipt photos and voice notes. I also build{' '}
             <strong className="font-medium text-fg">KatalogKu</strong>, a free online catalog that sends orders to
             WhatsApp.
           </p>
@@ -75,8 +79,8 @@ export default function HomePage() {
               Resume
             </ButtonLink>
           </div>
-          <p className="mt-8 text-sm text-muted">
-            Based in {about.location}. {about.availability}.
+          <p className="mt-8 max-w-2xl text-sm text-pretty text-muted">
+            Based in {about.location}. {about.availability}: {about.seeking}
           </p>
         </Container>
       </section>

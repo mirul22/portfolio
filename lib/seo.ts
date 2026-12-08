@@ -55,12 +55,9 @@ export function personJsonLd() {
     email: `mailto:${siteConfig.email}`,
     jobTitle: ['Technical Co-Founder', 'Software Engineer'],
     description:
-      'Software engineer in Malaysia who builds LLM products. Technical Co-Founder of Certava, an AI platform for ISO compliance (about RM100k in Cradle Fund funding). Builds Kirabaki, a WhatsApp bookkeeping bot in a pilot with KatalogKu sellers, and KatalogKu, used by 162 Malaysian sellers as of Nov 2026. Before Vorto, built systems for SKMM, JHEV, MARA, Kraftangan and the Myanmar passport and visa system with previous employers.',
+      'Software engineer in Malaysia who builds LLM products. Technical Co-Founder of Certava, an ISO intelligence platform (about RM100k in Cradle Fund funding). Builds Kirabaki, a WhatsApp bookkeeping bot in a pilot with KatalogKu sellers, and KatalogKu, used by 162 Malaysian sellers as of Nov 2026. Previously built backend services and AI automation at Vorto (June 2024 to December 2026). Before that, systems for SKMM, JHEV, MARA, Kraftangan and the Myanmar passport and visa system. Open to senior and lead engineering roles.',
     address: { '@type': 'PostalAddress', addressCountry: 'MY' },
-    worksFor: [
-      { '@type': 'Organization', '@id': certavaId, name: 'Certava', url: 'https://certava.ai' },
-      { '@type': 'Organization', name: 'Vorto' },
-    ],
+    worksFor: [{ '@type': 'Organization', '@id': certavaId, name: 'Certava', url: 'https://certava.ai' }],
     alumniOf: [
       { '@type': 'CollegeOrUniversity', name: 'Asia e University' },
       { '@type': 'CollegeOrUniversity', name: 'Universiti Teknologi MARA' },

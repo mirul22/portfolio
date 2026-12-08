@@ -1,3 +1,4 @@
+import { about } from '@/lib/portfolioData';
 import { siteConfig } from '@/lib/site';
 
 import { Calendar, Mail } from './icons';
@@ -15,7 +16,7 @@ export function FinalCta({ title = 'Hiring, or have a project in mind?' }: { tit
             {title}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-pretty text-muted">
-            I am open to full-time and contract work, remote. Email me, or book a 30-minute call.
+            {about.availability}. {about.seeking} Email me, or book a 30-minute call.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <ButtonLink href={`mailto:${siteConfig.email}`}>
