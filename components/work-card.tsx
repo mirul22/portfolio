@@ -49,7 +49,8 @@ export function WorkCard({
       <div
         className={cn(
           'relative mt-auto px-6 sm:px-8',
-          large ? 'aspect-[16/10] md:aspect-auto md:min-h-72 md:flex-1' : 'aspect-[16/9]'
+          // Keep the large frame at the screenshots' 16:10 ratio; stretching it to the grid row cropped the sides.
+          large ? 'aspect-[16/10]' : 'aspect-[16/9]'
         )}
       >
         <div className="relative size-full overflow-hidden rounded-t-xl border border-b-0 border-border">

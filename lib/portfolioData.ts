@@ -64,7 +64,7 @@ export const about = {
 // Vorto employer work, described as patterns only. Every number comes from the Dec 2026 resume.
 export const vortoHighlights: Service[] = [
   {
-    title: '31 MCP tools for LLM agents',
+    title: 'MCP tools for LLM agents',
     description:
       "Built 31 tools on the company's Go MCP server, each with a validated JSON schema, so LLM agents can look up and update loads, stops, facilities, driver shifts and invoicing.",
   },
@@ -94,7 +94,7 @@ export const services: Service[] = [
   {
     title: 'AI agents and MCP tools',
     description:
-      'Tools with validated schemas that let LLM agents read and change real business data, like the 31 MCP tools I built at Vorto.',
+      'MCP tools with validated schemas that let LLM agents look up and update real business data, not just chat about it.',
   },
   {
     title: 'LLM products',
