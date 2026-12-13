@@ -55,16 +55,9 @@ export function Pricing() {
                 {formatPrice(o.fromMyr, currency)}
                 <span className="ml-2 text-base font-normal text-muted">{o.unit}</span>
               </p>
-              <dl className="mt-4 grid gap-1 border-t border-border pt-4 text-sm">
-                <div className="flex gap-2">
-                  <dt className="whitespace-nowrap text-muted">Usually:</dt>
-                  <dd>{o.term}</dd>
-                </div>
-                <div className="flex gap-2">
-                  <dt className="whitespace-nowrap text-muted">Based on:</dt>
-                  <dd>{o.proof}</dd>
-                </div>
-              </dl>
+              <p className="mt-4 border-t border-border pt-4 text-sm">
+                <span className="text-muted">Usually:</span> {o.term}
+              </p>
             </Card>
           </li>
         ))}
