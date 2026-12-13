@@ -125,9 +125,8 @@ export const experience: ExperienceItem[] = [
     title: 'Technical Co-Founder',
     company: 'Certava',
     companyUrl: 'https://certava.ai',
-    // TODO(owner): the Dec 2026 resume says "2026 – Present" but this site says 2024. Confirm the start year and make
-    // both match (also `timeline` in lib/work.ts).
-    date: '2024 – Present',
+    // Confirmed by owner on 13 Dec 2026 (first Certava commits are from Aug 2025).
+    date: '2025 – Present',
     bullets: [
       'Co-founded an ISO compliance and gap analysis platform. I handle the engineering. Secured about RM100k in Cradle Fund funding.',
       'Built Gemini and OpenAI workflows that map uploaded policies to ISO clauses, draft SOPs and risk register entries, and export PDF and DOCX reports. Stripe handles billing.',
@@ -163,7 +162,12 @@ export const experience: ExperienceItem[] = [
     place: 'Kuala Lumpur, Malaysia · Hybrid',
     date: 'Jan 2023 – May 2024',
     type: 'Full-time',
-    // No project-level detail in the repo for this role. Leave the bullets off rather than write a generic line.
+    // From the Dec 2026 resume.
+    bullets: [
+      'Developed a procurement system for Majlis Perbandaran Sepang (MP Sepang), a Malaysian local authority.',
+      'Built and maintained a point-of-sale system integrated with a mobile app and POS APIs, plus a digital e-menu.',
+      'Built a health-assessment system that evaluates user risk and keeps statistical records, with third-party API integrations.',
+    ],
   },
   {
     title: 'Programmer',
@@ -272,10 +276,10 @@ export const skillGroups: SkillGroup[] = [
   {
     title: 'Product engineering',
     items: [
-      'TypeScript',
-      'Next.js and React',
-      'Node.js',
       'Go',
+      'TypeScript',
+      'Node.js',
+      'Next.js and React',
       'PHP and Laravel',
       'C# and ASP.NET',
       'Java',

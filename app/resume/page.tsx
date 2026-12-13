@@ -37,7 +37,7 @@ export default function ResumePage() {
         <h1 className="text-4xl font-semibold tracking-tight">{siteConfig.name}</h1>
         <p className="resume-legal mt-1 text-sm text-muted">{siteConfig.legalName}</p>
         <p className="resume-title mt-3 text-lg">
-          Software engineer building LLM products. Technical Co-Founder of Certava.
+          Senior full-stack and AI engineer. Go backends, MCP tools and AI agents. Technical Co-Founder of Certava.
         </p>
         <p className="resume-contact mt-2 text-sm text-muted">
           {about.location} · {about.availability} ·{' '}

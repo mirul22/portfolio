@@ -7,7 +7,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { resolve } from 'node:path';
+import { isAbsolute, resolve } from 'node:path';
 
 const url = process.env.RESUME_URL ?? 'http://localhost:3000/resume';
 const out = resolve('public/amirul-ikmal-resume.pdf');
@@ -27,7 +27,8 @@ const candidates = [
 function findChrome() {
   for (const c of candidates) {
     try {
-      if (c.startsWith('/')) {
+      // isAbsolute also covers Windows paths such as C:\...\msedge.exe.
+      if (isAbsolute(c)) {
         if (existsSync(c)) return c;
       } else {
         return execFileSync('which', [c], { encoding: 'utf8' }).trim();

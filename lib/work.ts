@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'Certava is an ISO intelligence platform. It reads the procedures and records a team already has, shows what is missing before the audit, and supports ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018. Secured about RM100k in Cradle Fund funding.',
     role: 'Technical Co-Founder',
-    timeline: '2024 to now',
+    timeline: '2025 to now',
     status: 'Live',
     category: 'B2B SaaS',
     appCategory: 'BusinessApplication',
