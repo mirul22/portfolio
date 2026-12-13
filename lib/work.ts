@@ -3,7 +3,7 @@
  * page) and is tracked as a `TODO(owner)` comment instead. Empty arrays hide their section.
  */
 
-export type WorkSlug = 'certava' | 'kirabaki' | 'katalogku';
+export type WorkSlug = 'certava' | 'kirabaki' | 'katalogku' | 'vorto';
 
 export interface ArchNode {
   label: string;
@@ -18,7 +18,8 @@ export interface Decision {
 export interface CaseStudy {
   slug: WorkSlug;
   name: string;
-  url: string;
+  /** Public product site. Left out for employer work, which has no page of its own to link to. */
+  url?: string;
   /** Short plain description, shown under the name. */
   tagline: string;
   /** One or two sentences on what the product does for its users. */
@@ -42,7 +43,8 @@ export interface CaseStudy {
   /** One sourced sentence for cards, the resume and llms.txt. Omit when there is nothing verified. */
   impact?: string;
   next: string[];
-  screenshot: {
+  /** Left out for employer work: internal screens are not published. */
+  screenshot?: {
     src: string;
     alt: string;
     caption: string;
@@ -144,9 +146,11 @@ export const caseStudies: CaseStudy[] = [
       'Small sellers record their sales and expenses by sending Kirabaki a WhatsApp message in Malay, like “masuk 120 kopi”. It saves the record and works out the day’s profit.',
     summary:
       'Kirabaki is a WhatsApp bot that does simple bookkeeping in Malay for small sellers in Malaysia. Sellers type a message, snap a receipt or send a voice note, and an LLM turns it into a sale or expense record. It is in a pilot with KatalogKu sellers.',
-    role: 'Builder',
-    // TODO(owner): add start date (timeline), which LLM/provider does the parsing, where records are stored, and your role details.
-    status: 'Pilot with KatalogKu sellers',
+    role: 'Solo builder',
+    // Owner, 13 Dec 2026: solo build over about two months, no paying users yet.
+    // TODO(owner): add which LLM/provider does the parsing and where records are stored.
+    timeline: '2026 to now',
+    status: 'Pilot with KatalogKu sellers, no paying users yet',
     category: 'WhatsApp bot',
     appCategory: 'FinanceApplication',
     stack: ['WhatsApp', 'LLM'],
@@ -159,8 +163,7 @@ export const caseStudies: CaseStudy[] = [
       'It has to understand everyday Malay, not form fields.',
       'Sellers should not need to install an app or create an account somewhere else.',
     ],
-    myRole: [],
-    // TODO(owner): add which model/provider does the parsing and where records are stored.
+    myRole: ['I built Kirabaki on my own, over about two months.'],
     approach: [
       'A seller sends Kirabaki a message such as “masuk 120 kopi”.',
       'An LLM reads the message and works out the item and amount. Kirabaki saves it as a sale and confirms with a tick in the chat.',
@@ -205,8 +208,8 @@ export const caseStudies: CaseStudy[] = [
       'Sellers put their products on one free link, like katalogku.my/kedai-anda. Customers pick items and send the order straight to the seller on WhatsApp.',
     summary:
       'KatalogKu is a free product catalog for small sellers in Malaysia. Each seller gets a shareable link for WhatsApp, Instagram and Facebook. Customers browse products and prices, then order over WhatsApp. Used by 162 Malaysian sellers with 1,500+ products; 726 orders and RM18k+ in sales so far (Nov 2026).',
-    role: 'Builder',
-    timeline: '2025',
+    role: 'Solo builder',
+    timeline: '2025 to now',
     status: 'Live',
     category: 'Online catalog',
     appCategory: 'BusinessApplication',
@@ -221,7 +224,8 @@ export const caseStudies: CaseStudy[] = [
       'Most sellers and buyers are on their phones.',
     ],
     myRole: [
-      'I built the seller dashboard, the public catalog pages, the cart and WhatsApp ordering, image uploads and the daily email reports.',
+      'I built KatalogKu on my own. It is my longest-running product with real users.',
+      'That covers the seller dashboard, the public catalog pages, the cart and WhatsApp ordering, image uploads and the daily email reports.',
     ],
     approach: [
       'Every seller gets a catalog at katalogku.my/<shop> and a QR code for printing or sharing offline.',
@@ -254,7 +258,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     // Counts from the live KatalogKu homepage database, 13 Nov 2026. "RM18k+" is completed sales.
-    // TODO(owner): confirm whether KatalogKu was a solo build, and add a roadmap.
+    // TODO(owner): add a roadmap.
     impact: 'Used by 162 Malaysian sellers with 1,500+ products; 726 orders and RM18k+ in sales so far (Nov 2026).',
     results: [
       { value: '162', label: 'Registered sellers' },
@@ -271,7 +275,76 @@ export const caseStudies: CaseStudy[] = [
     audience: 'Small sellers in Malaysia',
     language: 'ms',
   },
+  {
+    // Employer work. Every fact comes from the Dec 2026 resume. No internal names, screens or customer data.
+    // Kept last so the home page's [certava, kirabaki, katalogku] order is unchanged.
+    slug: 'vorto',
+    name: 'Vorto',
+    tagline: 'Go backend and MCP tools for a logistics platform',
+    outcome:
+      'I worked on the Go and PostgreSQL backend of a US trucking and logistics platform, and built the MCP tools that let LLM agents look up and update its data.',
+    summary:
+      'Backend and AI work at Vorto, a Denver-based logistics company, from June 2024 to December 2026: a scheduled auto-dispatch job, the carrier KPI service, 31 tools on a Go MCP server for LLM agents, fraud checks and security hardening.',
+    role: 'Software Engineer',
+    timeline: 'Jun 2024 to Dec 2026',
+    status: 'Employer work, shown as patterns',
+    category: 'Logistics platform',
+    appCategory: 'BusinessApplication',
+    stack: ['Go', 'PostgreSQL', 'Model Context Protocol (MCP)', 'Angular', 'Java', 'NetSuite'],
+    problem: [
+      'Dispatchers placed preload orders with drivers by hand before each shift.',
+      'The platform serves drivers, dispatchers, carriers, operations and billing teams, and LLM agents needed a safe way to work on its real data: loads, stops, facilities, driver shifts and invoicing.',
+    ],
+    constraints: [
+      'Dispatch has hard rules, such as hours of service, trailer type, driver experience and hitch region. A wrong assignment reaches a real driver.',
+      'An agent that can update data must not be able to send a malformed or out-of-scope change.',
+    ],
+    myRole: [
+      'Software engineer on a remote team, working US hours from Malaysia. We reviewed each other’s code as peers.',
+      'I built the auto-dispatch job, 19 of the 20 public metrics in the carrier KPI service, 31 tools on the Go MCP server and 3 fraud checks in the load-audit service. From October to December 2026 I closed about 80 access-control and hardening tickets across 9 services.',
+    ],
+    approach: [
+      'Auto-dispatch is a scheduled job that runs every minute, region by region. It checks 10 rules for each order: the driver is not paused or banned, has a shift tomorrow, matches the hitch region, has hours of service left, can cover mine travel time plus a buffer, and has the right trailer type and experience, and the site has storage room and an available PO. Orders that cannot be placed are cancelled automatically, with history and ban tables behind it.',
+      'Each MCP tool has a validated JSON schema, so an LLM agent can look up and update loads, stops, facilities, driver shifts and invoicing. The 31 tools cover logistics, dispatch, TMS, maintenance, NetSuite, auto-dispatch and utilities.',
+      'The carrier KPI service reports revenue, missed revenue, on-time performance, turn rate and rejected loads to the carrier dashboard.',
+      'The fraud checks flag duplicate site-visit timestamps, loads with no OCR result on the bill-of-lading image, and drivers with too many recent completed loads.',
+    ],
+    architecture: [
+      { label: 'LLM agent', detail: 'Asks to look up or update data' },
+      { label: 'Go MCP server', detail: '31 tools, each with a validated JSON schema' },
+      { label: 'Go backend services', detail: 'Dispatch, KPI, load audit, invoicing' },
+      { label: 'PostgreSQL', detail: 'Loads, stops, shifts, history' },
+    ],
+    // TODO(owner): confirm these read as your actual reasoning.
+    decisions: [
+      {
+        choice: 'A validated JSON schema on every MCP tool.',
+        tradeoff: 'More work per tool, but a malformed agent call is rejected before it reaches the data.',
+      },
+      {
+        choice: 'Auto-dispatch runs every minute, one region at a time, behind a lock so only one instance runs.',
+        tradeoff: 'An order can wait for the next run, but two runs never assign the same order.',
+      },
+      {
+        choice: 'Orders that cannot be placed are cancelled automatically and recorded.',
+        tradeoff: 'Some orders go back to a dispatcher, but each decision has a history row behind it.',
+      },
+    ],
+    impact: 'Dispatchers no longer place preload orders by hand.',
+    results: [
+      { value: '31', label: 'MCP tools for LLM agents' },
+      { value: '10', label: 'Rules checked per dispatch' },
+      { value: '19 of 20', label: 'Carrier KPI metrics built' },
+      { value: 'About 80', label: 'Hardening tickets closed' },
+    ],
+    next: [],
+    audience: 'Drivers, dispatchers, carriers, operations and billing teams',
+    language: 'en',
+  },
 ];
+
+/** Own products: the case studies that have a public site. */
+export const products = caseStudies.filter((c): c is CaseStudy & { url: string } => c.url !== undefined);
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((c) => c.slug === slug);

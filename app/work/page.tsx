@@ -10,7 +10,7 @@ import { absoluteUrl, siteConfig } from '@/lib/site';
 import { caseStudies } from '@/lib/work';
 
 const description =
-  'Case studies for Certava, Kirabaki and KatalogKu, plus earlier client work for SKMM, JHEV, MARA, Kraftangan and the Myanmar passport and visa system.';
+  'Case studies for Certava, Kirabaki, KatalogKu and my backend and MCP work at Vorto, plus earlier client work for SKMM, JHEV, MARA, Kraftangan and the Myanmar passport and visa system.';
 
 export const metadata = pageMetadata({ title: 'Work', description, path: '/work' });
 
@@ -19,8 +19,8 @@ export default function WorkPage() {
     <>
       <PageHeader
         eyebrow="Work"
-        title="Products I work on"
-        description="Case studies for my three products, then the government and corporate systems I shipped as a software engineer before Vorto."
+        title="Work"
+        description="Case studies for my three products and my work at Vorto, then the government and corporate systems I shipped before that."
       />
       <Container className="py-16 sm:py-20">
         <h2 className="sr-only">Case studies</h2>

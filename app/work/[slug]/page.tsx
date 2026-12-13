@@ -131,28 +131,33 @@ export default async function CaseStudyPage({ params }: Props) {
 
   const index = caseStudies.findIndex((c) => c.slug === study.slug);
   const nextStudy = caseStudies[(index + 1) % caseStudies.length];
-  const host = study.url.replace(/^https?:\/\//, '');
+  const { url, screenshot } = study;
+  const host = url?.replace(/^https?:\/\//, '');
   const sections = buildSections(study);
 
   const facts: { label: string; value: ReactNode }[] = [
     { label: 'Role', value: study.role },
     ...(study.timeline ? [{ label: 'Timeline', value: study.timeline }] : []),
     { label: 'Status', value: study.status },
-    {
-      label: 'Website',
-      value: (
-        <a
-          href={study.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-accent hover:underline"
-        >
-          {host}
-          <ArrowUpRight className="size-3.5" />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      ),
-    },
+    ...(url
+      ? [
+          {
+            label: 'Website',
+            value: (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-accent hover:underline"
+              >
+                {host}
+                <ArrowUpRight className="size-3.5" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -196,11 +201,13 @@ export default async function CaseStudyPage({ params }: Props) {
             </ul>
           </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={study.url} external>
-              Visit {host}
-              <ArrowUpRight className="size-4" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </ButtonLink>
+            {url && (
+              <ButtonLink href={url} external>
+                Visit {host}
+                <ArrowUpRight className="size-4" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </ButtonLink>
+            )}
             <ButtonLink href="/work" variant="secondary">
               All case studies
             </ButtonLink>
@@ -208,26 +215,28 @@ export default async function CaseStudyPage({ params }: Props) {
         </Container>
       </header>
 
-      <Container className="py-12 sm:py-16">
-        <figure className="overflow-hidden rounded-2xl border border-border bg-surface">
-          <div className="relative aspect-[16/10]">
-            <Image
-              src={study.screenshot.src}
-              alt={study.screenshot.alt}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 1152px) 1088px, 100vw"
-              className="object-cover object-top"
-            />
-          </div>
-          <figcaption className="border-t border-border px-5 py-3 text-sm text-muted">
-            {study.screenshot.caption}
-          </figcaption>
-        </figure>
-      </Container>
+      {screenshot && (
+        <Container className="pt-12 sm:pt-16">
+          <figure className="overflow-hidden rounded-2xl border border-border bg-surface">
+            <div className="relative aspect-[16/10]">
+              <Image
+                src={screenshot.src}
+                alt={screenshot.alt}
+                fill
+                loading="eager"
+                fetchPriority="high"
+                sizes="(min-width: 1152px) 1088px, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <figcaption className="border-t border-border px-5 py-3 text-sm text-muted">
+              {screenshot.caption}
+            </figcaption>
+          </figure>
+        </Container>
+      )}
 
-      <Container className="grid gap-12 pb-8 lg:grid-cols-[1fr_16rem]">
+      <Container className="grid gap-12 pt-12 pb-8 sm:pt-16 lg:grid-cols-[1fr_16rem]">
         <div className="min-w-0">
           {sections.map((s) => (
             <Block key={s.id} id={s.id} title={s.title}>
@@ -274,7 +283,8 @@ export default async function CaseStudyPage({ params }: Props) {
       <FinalCta />
       <JsonLd
         data={graph(
-          softwareApplicationJsonLd(study),
+          // Employer work has no public product, so it gets no SoftwareApplication node.
+          ...(url ? [softwareApplicationJsonLd({ ...study, url })] : []),
           breadcrumbJsonLd([
             { name: 'Home', path: '/' },
             { name: 'Work', path: '/work' },

@@ -5,7 +5,7 @@ import { clientStack, clientWork } from '@/content/client-work';
 import { about, certifications, education, experience, skillGroups } from '@/lib/portfolioData';
 import { pageMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/site';
-import { caseStudies } from '@/lib/work';
+import { products } from '@/lib/work';
 
 export const metadata = pageMetadata({
   title: 'Resume',
@@ -85,7 +85,7 @@ export default function ResumePage() {
           Products
         </h2>
         <ul className="mt-3 space-y-3">
-          {caseStudies.map((c) => (
+          {products.map((c) => (
             <li key={c.slug} className="resume-entry">
               <p className="font-medium">
                 {c.name}: {c.tagline}{' '}

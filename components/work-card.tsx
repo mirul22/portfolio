@@ -46,31 +46,33 @@ export function WorkCard({
           <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
         </p>
       </div>
-      <div
-        className={cn(
-          'relative mt-auto px-6 sm:px-8',
-          // Keep the large frame at the screenshots' 16:10 ratio; stretching it to the grid row cropped the sides.
-          large ? 'aspect-[16/10]' : 'aspect-[16/9]'
-        )}
-      >
-        <div className="relative size-full overflow-hidden rounded-t-xl border border-b-0 border-border">
-          <Image
-            src={study.screenshot.src}
-            alt={study.screenshot.alt}
-            fill
-            loading={eager ? 'eager' : 'lazy'}
-            sizes={
-              large
-                ? '(min-width: 1152px) 720px, (min-width: 768px) 66vw, 100vw'
-                : '(min-width: 1152px) 360px, (min-width: 768px) 33vw, 100vw'
-            }
-            className={cn(
-              'object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none',
-              study.screenshot.focus === 'center' ? 'object-top' : 'object-left-top'
-            )}
-          />
+      {study.screenshot && (
+        <div
+          className={cn(
+            'relative mt-auto px-6 sm:px-8',
+            // Keep the large frame at the screenshots' 16:10 ratio; stretching it to the grid row cropped the sides.
+            large ? 'aspect-[16/10]' : 'aspect-[16/9]'
+          )}
+        >
+          <div className="relative size-full overflow-hidden rounded-t-xl border border-b-0 border-border">
+            <Image
+              src={study.screenshot.src}
+              alt={study.screenshot.alt}
+              fill
+              loading={eager ? 'eager' : 'lazy'}
+              sizes={
+                large
+                  ? '(min-width: 1152px) 720px, (min-width: 768px) 66vw, 100vw'
+                  : '(min-width: 1152px) 360px, (min-width: 768px) 33vw, 100vw'
+              }
+              className={cn(
+                'object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none',
+                study.screenshot.focus === 'center' ? 'object-top' : 'object-left-top'
+              )}
+            />
+          </div>
         </div>
-      </div>
+      )}
       {/* Group-focus ring for the stretched link. */}
       <span
         aria-hidden="true"
