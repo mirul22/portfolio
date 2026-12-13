@@ -132,7 +132,20 @@ export default function HomePage() {
         )}
       </Section>
 
-      <Section id="services" eyebrow="What I do" title="Where I'm strongest" className="border-t border-border">
+      <Section
+        id="services"
+        eyebrow="What I do"
+        title="Where I'm strongest"
+        className="border-t border-border"
+        action={
+          <Link
+            href="/services"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+          >
+            Contract work and pricing <ArrowRight className="size-4" />
+          </Link>
+        }
+      >
         <ul className="grid gap-5 sm:grid-cols-2">
           {services.map((s) => (
             <li key={s.title} className="reveal">

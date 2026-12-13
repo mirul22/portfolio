@@ -12,6 +12,7 @@ const footerLinks = [
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
   ...(hasWriting ? [{ href: '/writing', label: 'Writing' }] : []),
+  { href: '/services', label: 'Contract work' },
   { href: '/contact', label: 'Contact' },
   { href: '/resume', label: 'Resume' },
 ];
