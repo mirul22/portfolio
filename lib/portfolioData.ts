@@ -52,10 +52,13 @@ export const about = {
   availability: 'Open to new opportunities',
   // Shown with availability on the home page, contact page, resume and call-to-action.
   seeking:
-    'Senior or lead roles in full-stack, backend, applied AI, or forward-deployed engineering. Malaysia, remote, or overseas, including US hours.',
+    'Senior full-stack, backend or applied AI engineering roles. Remote, Malaysia, or relocating to the Netherlands or elsewhere in the EU with visa sponsorship. Available immediately.',
+  // Answers the "will he leave to run his company?" question up front. Confirmed by owner, 13 Dec 2026.
+  founderNote:
+    'Certava is a part-time role, 8 to 12 hours a week outside work hours. I am looking for a full-time team to build with.',
   bio: [
     "Full-stack and AI engineer in Malaysia with 9 years of shipping production systems, now focused on Go backends and the AI agents that run on them. At Vorto, until December 2026, I worked on the Go backend of a trucking and logistics platform and built 31 MCP tools that let LLM agents act on it. I co-founded Certava, an AI tool that shows companies how close they are to ISO 9001, 14001 and 45001, backed by about RM100k from Cradle Fund. On my own I built KatalogKu, a WhatsApp ordering catalog used by 162 sellers with RM18k+ in sales, and Kirabaki, a Malay WhatsApp bot that turns texts, receipt photos and voice notes into bookkeeping. Before that I spent years on government and enterprise systems, from SKMM's online exams to a passport and visa system used at 7 Myanmar embassies.",
-    "Today I am Technical Co-Founder of Certava, an ISO intelligence platform. At Vorto, from June 2024 to December 2026, I built a scheduled auto-dispatch job, the carrier KPI service and 31 tools on the company's Go MCP server, and closed about 80 access-control and hardening tickets across 9 services.",
+    "Today I am Technical Co-Founder of Certava, an ISO intelligence platform. At Vorto, from June 2024 to December 2026, I built a scheduled auto-dispatch job, the carrier KPI service and 31 tools on the company's Go MCP server, and closed about 80 access-control and hardening tickets across 9 services. My role was affected by a restructuring in December 2026.",
     'Outside of that I build two products for small sellers in Malaysia who already do business on WhatsApp. Kirabaki is a WhatsApp bot in a pilot with KatalogKu sellers. An LLM turns Malay messages, receipt photos and voice notes into sales entries. KatalogKu is a free product catalog used by 162 Malaysian sellers, with 1,500+ products, 726 orders and RM18k+ in completed sales so far (Nov 2026).',
     'Most of my work is in Go, TypeScript and PHP. The AI work is the MCP tools at Vorto, the Certava clause mapping and gap reports, and Kirabaki parsing sales from WhatsApp. I care about reliability and getting the data right.',
   ],
@@ -127,13 +130,14 @@ export const experience: ExperienceItem[] = [
     companyUrl: 'https://certava.ai',
     // Confirmed by owner on 13 Dec 2026 (first Certava commits are from Aug 2025).
     date: '2025 – Present',
+    type: 'Part-time',
     bullets: [
-      'Co-founded an ISO compliance and gap analysis platform. I handle the engineering. Secured about RM100k in Cradle Fund funding.',
+      'Co-founded an ISO compliance and gap analysis platform. I handle the engineering. Secured about RM100k in Cradle Fund funding. Early stage and in go-to-market; I work on it 8 to 12 hours a week.',
       'Built Gemini and OpenAI workflows that map uploaded policies to ISO clauses, draft SOPs and risk register entries, and export PDF and DOCX reports. Stripe handles billing.',
     ],
   },
   {
-    // Left on 7 December 2026. Shown as Dec 2026. Do not describe the exit as a layoff or a restructuring.
+    // Left on 7 December 2026. Owner's wording (13 Dec 2026): "My role was affected by a restructuring." Use only that.
     title: 'Software Engineer',
     company: 'Vorto',
     place: 'Denver, Colorado, United States · Remote',
@@ -145,6 +149,7 @@ export const experience: ExperienceItem[] = [
       "Created 31 tools on the company's Go MCP server, each with a validated JSON schema, so LLM agents can look up and update loads, stops, facilities, driver shifts and invoicing.",
       'Built the carrier KPI service (19 of its 20 public metrics) and the endpoints behind the carrier dashboard.',
       'Closed about 80 access-control and hardening tickets across 9 services (October to December 2026).',
+      'Worked US hours from Malaysia on a remote team that reviewed each other’s code as peers.',
     ],
   },
   {
@@ -167,6 +172,7 @@ export const experience: ExperienceItem[] = [
       'Developed a procurement system for Majlis Perbandaran Sepang (MP Sepang), a Malaysian local authority.',
       'Built and maintained a point-of-sale system integrated with a mobile app and POS APIs, plus a digital e-menu.',
       'Built a health-assessment system that evaluates user risk and keeps statistical records, with third-party API integrations.',
+      'Reviewed code for and guided 2 to 4 developers on the team.',
     ],
   },
   {
@@ -179,7 +185,7 @@ export const experience: ExperienceItem[] = [
       'Built Portal Kempen Tabung Pahlawan 2019, a campaign portal with online payment through MPAY and a CMS (ASP.NET, C#).',
       'Built the veteran information update portal (Portal Pengemaskinian Maklumat Veteran), with user and role-scoped access (ASP.NET, C#).',
       'Built Usahawan JHEV, an e-marketplace portal plus Android and iOS apps (PHP Laravel, Java, Swift).',
-      'Led the team building MyCraftShoppe, an e-marketplace portal and mobile app (PHP Laravel, React Native).',
+      'Led a team of 3 to 6 building MyCraftShoppe, an e-marketplace portal and mobile app (PHP Laravel, React Native).',
       'Worked on the VIBES 2.0 rebuild at JHEV, a web portal and mobile app (C#, ASP.NET).',
     ],
   },
@@ -271,6 +277,8 @@ export const skillGroups: SkillGroup[] = [
       'Gemini and OpenAI clause mapping and gap reports (Certava)',
       'LLM parsing of Malay WhatsApp messages, receipt photos and voice notes into sales entries (Kirabaki)',
       '31 MCP tools for LLM agents on a Go MCP server (Vorto)',
+      // From the strata-ops-copilot repo: pgvector retrieval, cited answers, 25-question eval set.
+      'RAG with pgvector, cited answers and a 25-question eval set (Strata Ops Copilot, personal project)',
     ],
   },
   {

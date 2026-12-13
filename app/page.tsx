@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { FinalCta } from '@/components/cta';
@@ -34,13 +35,24 @@ export default function HomePage() {
     <>
       <section aria-labelledby="hero-title" className="border-b border-border">
         <Container className="pt-20 pb-16 sm:pt-28 sm:pb-24">
-          <Link
-            href="/work/certava"
-            className="inline-flex min-h-9 items-center gap-2 rounded-full border border-border bg-surface px-3 text-sm text-muted transition-colors hover:text-fg"
-          >
-            Technical Co-Founder at Certava
-            <ArrowRight className="size-3.5" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Image
+              src="/images/me.jpg"
+              alt="Amirul Ikmal"
+              width={56}
+              height={56}
+              priority
+              className="size-14 rounded-full border border-border object-cover"
+            />
+            <Link
+              href="/contact"
+              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-border bg-surface px-3 text-sm text-muted transition-colors hover:text-fg"
+            >
+              <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
+              Open to senior roles · remote or relocation
+              <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
           <h1
             id="hero-title"
             className="mt-6 max-w-3xl text-[2.5rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl"
@@ -48,12 +60,11 @@ export default function HomePage() {
             I build Go backends and the AI agents that run on them.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-pretty text-muted sm:text-xl">
-            I&apos;m Amirul, a full-stack and AI engineer in Malaysia with 9 years in production. At{' '}
-            <strong className="font-medium text-fg">Vorto</strong> I worked on the Go backend of a trucking and
-            logistics platform and built 31 MCP tools that let LLM agents act on it. I co-founded{' '}
-            <strong className="font-medium text-fg">Certava</strong>, an ISO intelligence platform, and I build{' '}
-            <strong className="font-medium text-fg">Kirabaki</strong> and{' '}
-            <strong className="font-medium text-fg">KatalogKu</strong> for small sellers on WhatsApp.
+            I&apos;m Amirul, a senior full-stack and AI engineer in Malaysia with 9 years in production. At{' '}
+            <strong className="font-medium text-fg">Vorto</strong> I built 31 MCP tools that let LLM agents work on a US
+            logistics platform. I co-founded <strong className="font-medium text-fg">Certava</strong>, backed by about
+            RM100k from Cradle Fund, and built <strong className="font-medium text-fg">KatalogKu</strong>, used by 162
+            sellers.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/work">
@@ -65,14 +76,16 @@ export default function HomePage() {
               Book a call
               <span className="sr-only"> (opens Calendly in a new tab)</span>
             </ButtonLink>
-            <ButtonLink href="/resume" variant="ghost">
+            <ButtonLink href={siteConfig.resumePdf.href} external variant="ghost">
               <FileText className="size-4" />
-              Resume
+              Download CV (PDF)
+              <span className="sr-only"> (opens in a new tab)</span>
             </ButtonLink>
           </div>
           <p className="mt-8 max-w-2xl text-sm text-pretty text-muted">
             Based in {about.location}. {about.availability}: {about.seeking}
           </p>
+          <p className="mt-2 max-w-2xl text-sm text-pretty text-muted">{about.founderNote}</p>
         </Container>
       </section>
 
@@ -94,7 +107,15 @@ export default function HomePage() {
         id="vorto"
         eyebrow="At Vorto"
         title="Backend and AI work for a logistics platform"
-        description="Go and PostgreSQL backend for a US trucking and logistics platform, June 2024 to December 2026. Employer work is shown as patterns only."
+        description="Go and PostgreSQL backend for a US trucking and logistics platform, June 2024 to December 2026."
+        action={
+          <Link
+            href="/work/vorto"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+          >
+            Read the case study <ArrowRight className="size-4" />
+          </Link>
+        }
       >
         <ul className="grid gap-5 sm:grid-cols-2">
           {vortoHighlights.map((h) => (
