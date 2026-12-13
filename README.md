@@ -27,15 +27,16 @@ Optional env var: `NEXT_PUBLIC_SITE_URL` (defaults to `https://amirulikmal.com`)
 
 ## Editing content
 
-| What                                         | Where                                                                         |
-| -------------------------------------------- | ----------------------------------------------------------------------------- |
-| Name, email, booking link, socials           | `lib/site.ts`                                                                 |
-| Bio, services, experience, education, skills | `lib/portfolioData.ts`                                                        |
-| Case studies (Certava, Kirabaki, KatalogKu)  | `lib/work.ts`                                                                 |
-| Testimonials                                 | `content/testimonials.ts`                                                     |
-| Earlier client work                          | `content/client-work.ts`                                                      |
-| Writing posts                                | `content/writing/posts.ts` (metadata) and `content/writing/<slug>.mdx` (body) |
-| Product screenshots                          | `public/work/*.jpg`                                                           |
+| What                                               | Where                                                                         |
+| -------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Name, email, booking link, socials                 | `lib/site.ts`                                                                 |
+| Bio, services, experience, education, skills       | `lib/portfolioData.ts`                                                        |
+| Case studies (Certava, Kirabaki, KatalogKu, Vorto) | `lib/work.ts`                                                                 |
+| Contract work offers and prices                    | `lib/pricing.ts` (`/services` is `noindex` and out of the sitemap for now)    |
+| Testimonials                                       | `content/testimonials.ts`                                                     |
+| Earlier client work                                | `content/client-work.ts`                                                      |
+| Writing posts                                      | `content/writing/posts.ts` (metadata) and `content/writing/<slug>.mdx` (body) |
+| Product screenshots                                | `public/work/*.jpg`                                                           |
 
 Content rules:
 
@@ -52,7 +53,10 @@ Content rules:
 - [ ] Kirabaki: start date, which LLM/provider does the parsing, where records are stored, your role, roadmap.
 - [ ] KatalogKu: confirm solo build, roadmap.
 - [ ] Certava: roadmap; confirm the decision and trade-off wording.
-- Vorto ended on 7 December 2026 and is shown as Jun 2024 – Dec 2026. Do not describe the exit as a layoff or a restructuring.
+- Vorto ended on 7 December 2026 and is shown as Jun 2024 – Dec 2026. The only wording for the exit is "My role was affected by a restructuring."
+- Vorto is employer work: publish patterns and resume facts only, with no internal names, screens or customer data.
+- [ ] Vorto case study: add outcome metrics if you can verify them, and confirm the decision and trade-off wording.
+- [ ] Set `NEXT_PUBLIC_SITE_URL=https://www.amirulikmal.com` in Vercel so canonical URLs match the served host.
 - [ ] soskod.com returns 403 to crawlers; fix the site, then add `companyUrl` back.
 - [ ] FounderWorkflow: confirm your role and description.
 - [ ] Finish the two draft posts in `content/writing/` and set `draft: false` to turn on the Writing section.
