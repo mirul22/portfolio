@@ -9,6 +9,8 @@ export const metadata = pageMetadata({
   description:
     'Contract and fractional work with Amirul Ikmal: AI agent and MCP integration, backend and security reviews, fractional backend lead, and MVP builds. Starting prices in MYR and USD.',
   path: '/services',
+  // Kept out of search and the sitemap while the main goal is a full-time role. Revisit in January 2027.
+  noindex: true,
 });
 
 const terms = [

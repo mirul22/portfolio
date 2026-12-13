@@ -1,8 +1,8 @@
 import { clientWork } from '@/content/client-work';
 import { publishedPosts } from '@/content/writing/posts';
-import { about, experience, services, skillGroups } from '@/lib/portfolioData';
+import { about, experience, services, skillGroups, vortoHighlights } from '@/lib/portfolioData';
 import { absoluteUrl, siteConfig } from '@/lib/site';
-import { caseStudies } from '@/lib/work';
+import { products } from '@/lib/work';
 
 export const dynamic = 'force-static';
 
@@ -12,13 +12,18 @@ export function GET() {
     '',
     `> ${siteConfig.description}`,
     '',
-    `Full name: ${siteConfig.legalName}. Location: ${about.location}. ${about.availability}. ${about.seeking}`,
+    `Full name: ${siteConfig.legalName}. Location: ${about.location}. ${about.availability}. ${about.seeking} ${about.founderNote}`,
     `Contact: ${siteConfig.email} · Book a call: ${siteConfig.bookingUrl}`,
     `Profiles: ${siteConfig.socials.map((s) => `${s.label} ${s.href}`).join(' · ')}`,
     '',
+    '## At Vorto (Software Engineer, June 2024 to December 2026)',
+    '',
+    ...vortoHighlights.map((h) => `- ${h.title}: ${h.description}`),
+    `- Case study: ${absoluteUrl('/work/vorto')}`,
+    '',
     '## Products',
     '',
-    ...caseStudies.map(
+    ...products.map(
       (c) =>
         `- [${c.name}](${absoluteUrl(`/work/${c.slug}`)}): ${c.tagline}. ${c.outcome}${c.impact ? ` ${c.impact}` : ''} Role: ${c.role}. Website: ${c.url}`
     ),

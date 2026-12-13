@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/work', priority: 0.9 },
     { path: '/about', priority: 0.8 },
     ...(publishedPosts.length > 0 ? [{ path: '/writing', priority: 0.7 }] : []),
-    { path: '/services', priority: 0.6 },
     { path: '/contact', priority: 0.6 },
     { path: '/resume', priority: 0.5 },
   ];

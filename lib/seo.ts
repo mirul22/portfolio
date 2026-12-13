@@ -53,7 +53,7 @@ export function personJsonLd() {
     url: siteConfig.url,
     image: absoluteUrl('/images/me.jpg'),
     email: `mailto:${siteConfig.email}`,
-    jobTitle: ['Technical Co-Founder', 'Software Engineer'],
+    jobTitle: ['Senior Full-Stack and AI Engineer', 'Technical Co-Founder'],
     description:
       'Full-stack and AI engineer in Malaysia who builds Go backends and the AI agents that run on them. Technical Co-Founder of Certava, an ISO intelligence platform (about RM100k in Cradle Fund funding). Builds Kirabaki, a WhatsApp bookkeeping bot in a pilot with KatalogKu sellers, and KatalogKu, used by 162 Malaysian sellers as of Nov 2026. At Vorto (June 2024 to December 2026), worked on the Go backend of a logistics platform and built 31 MCP tools for LLM agents. Before that, systems for SKMM, JHEV, MARA, Kraftangan and the Myanmar passport and visa system. Open to senior and lead engineering roles.',
     address: { '@type': 'PostalAddress', addressCountry: 'MY' },
@@ -62,17 +62,27 @@ export function personJsonLd() {
       { '@type': 'CollegeOrUniversity', name: 'Asia e University' },
       { '@type': 'CollegeOrUniversity', name: 'Universiti Teknologi MARA' },
     ],
+    // Only things backed by work on this site or in public repos.
     knowsAbout: [
-      'Gemini and OpenAI clause mapping and gap reports',
-      'LLM parsing of Malay WhatsApp messages into sales entries',
-      'WhatsApp bots',
+      'Go (Golang)',
+      'Model Context Protocol (MCP)',
+      'AI agents',
+      'LLM integration (Gemini, OpenAI)',
+      'Retrieval-augmented generation (RAG) with pgvector',
+      'LLM evaluation sets',
+      'Backend engineering',
+      'Full-stack engineering',
+      'PostgreSQL',
+      'Node.js',
       'TypeScript',
+      'React',
       'Next.js',
-      'Go',
-      'PHP',
+      'PHP and Laravel',
+      'WhatsApp bots',
       'C#',
       'Java',
     ],
+    knowsLanguage: ['ms', 'en'],
     sameAs: siteConfig.socials.map((s) => s.href),
   };
 }
@@ -90,7 +100,7 @@ export function websiteJsonLd() {
   };
 }
 
-export function softwareApplicationJsonLd(c: CaseStudy) {
+export function softwareApplicationJsonLd(c: CaseStudy & { url: string }) {
   return {
     '@type': 'SoftwareApplication',
     '@id': `${c.url}/#software`,
