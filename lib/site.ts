@@ -4,9 +4,9 @@ export const siteConfig = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://amirulikmal.com').replace(/\/$/, ''),
   name: 'Amirul Ikmal',
   legalName: 'Muhammad Amirul Ikmal Bin Mohd Ridzwan',
-  title: 'Amirul Ikmal, software engineer in Malaysia',
+  title: 'Amirul Ikmal, full-stack and AI engineer in Malaysia',
   description:
-    'I am Amirul Ikmal, a software engineer in Malaysia who builds LLM products. I co-founded Certava, an ISO intelligence platform, and I build Kirabaki and KatalogKu. Open to senior and lead engineering roles in Malaysia, remote, or overseas.',
+    'I am Amirul Ikmal, a full-stack and AI engineer in Malaysia. I build Go backends and the AI agents that run on them: 31 MCP tools at Vorto, Certava (which I co-founded), Kirabaki and KatalogKu. Open to senior and lead roles in Malaysia, remote, or overseas.',
   locale: 'en',
   country: 'Malaysia',
   email: 'amirulikmal.biz@gmail.com',

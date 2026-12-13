@@ -10,7 +10,7 @@ import { Testimonials } from '@/components/testimonials';
 import { ButtonLink, Card, Container, Section } from '@/components/ui';
 import { WorkCard } from '@/components/work-card';
 import { publishedPosts } from '@/content/writing/posts';
-import { about, experience, services } from '@/lib/portfolioData';
+import { about, experience, services, vortoHighlights } from '@/lib/portfolioData';
 import { rssAlternate } from '@/lib/seo';
 import { siteConfig } from '@/lib/site';
 import { caseStudies } from '@/lib/work';
@@ -20,21 +20,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/', types: rssAlternate },
 };
 
-// Only numbers that can be traced to lib/portfolioData.ts, lib/work.ts and content/client-work.ts.
+// Only numbers that can be traced to lib/portfolioData.ts (vortoHighlights, about) and lib/work.ts.
 const proof = [
-  // 17 client projects before Vorto (content/client-work.ts) + Certava, Kirabaki, KatalogKu + the Vorto platform = 21.
-  {
-    value: '20+',
-    label: 'Projects shipped, 3 of them my own',
-    detail: 'Government and corporate systems, plus Certava, Kirabaki and KatalogKu',
-  },
-  // github.com/Amirul-Vorto contribution graph incl. private: 686 (2024, from ~June) + 1,050 (2025) + 423 (2026 to Nov) = 2,159.
-  {
-    value: '2,100+',
-    label: 'Code contributions at Vorto',
-    detail: 'From my work GitHub account, counted through Nov 2026',
-  },
-  { value: '2017', label: 'Writing software since', detail: 'First job: the VIBES system for JHEV' },
+  { value: '31', label: 'MCP tools for LLM agents', detail: "On Vorto's Go MCP server, each with a validated schema" },
+  { value: '~80', label: 'Security fixes shipped', detail: 'Access-control and hardening across 9 services at Vorto' },
+  { value: '162', label: 'Sellers on KatalogKu', detail: '726 orders and RM18k+ in completed sales (Nov 2026)' },
+  { value: 'RM100k', label: 'Cradle Fund backing', detail: 'For Certava, where I lead engineering' },
 ];
 
 export default function HomePage() {
@@ -54,15 +45,15 @@ export default function HomePage() {
             id="hero-title"
             className="mt-6 max-w-3xl text-[2.5rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl"
           >
-            Hi, I&apos;m Amirul. I&apos;m a software engineer in Malaysia.
+            I build Go backends and the AI agents that run on them.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-pretty text-muted sm:text-xl">
-            I co-founded <strong className="font-medium text-fg">Certava</strong>, an ISO intelligence platform that
-            shows what&apos;s missing before the audit. I build{' '}
-            <strong className="font-medium text-fg">Kirabaki</strong>, a WhatsApp bot in a pilot with KatalogKu sellers.
-            It uses an LLM to record sales from Malay messages, receipt photos and voice notes. I also build{' '}
-            <strong className="font-medium text-fg">KatalogKu</strong>, a free online catalog that sends orders to
-            WhatsApp.
+            I&apos;m Amirul, a full-stack and AI engineer in Malaysia with 9 years in production. At{' '}
+            <strong className="font-medium text-fg">Vorto</strong> I worked on the Go backend of a trucking and
+            logistics platform and built 31 MCP tools that let LLM agents act on it. I co-founded{' '}
+            <strong className="font-medium text-fg">Certava</strong>, an ISO intelligence platform, and I build{' '}
+            <strong className="font-medium text-fg">Kirabaki</strong> and{' '}
+            <strong className="font-medium text-fg">KatalogKu</strong> for small sellers on WhatsApp.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/work">
@@ -87,7 +78,7 @@ export default function HomePage() {
 
       <section aria-label="In numbers" className="border-b border-border">
         <Container className="py-10">
-          <dl className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+          <dl className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {proof.map((item) => (
               <div key={item.label} className="flex flex-col bg-bg p-5 sm:p-6">
                 <dt className="order-2 mt-1 text-sm font-medium">{item.label}</dt>
@@ -100,9 +91,28 @@ export default function HomePage() {
       </section>
 
       <Section
+        id="vorto"
+        eyebrow="At Vorto"
+        title="Backend and AI work for a logistics platform"
+        description="Go and PostgreSQL backend for a US trucking and logistics platform, June 2024 to December 2026. Employer work is shown as patterns only."
+      >
+        <ul className="grid gap-5 sm:grid-cols-2">
+          {vortoHighlights.map((h) => (
+            <li key={h.title} className="reveal">
+              <Card className="h-full">
+                <h3 className="text-xl font-semibold tracking-tight">{h.title}</h3>
+                <p className="mt-2 text-pretty text-muted">{h.description}</p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
         id="work"
         eyebrow="Work"
         title="What I am building"
+        className="border-t border-border"
         description="Certava is the company I co-founded. Kirabaki and KatalogKu are my products for small sellers in Malaysia."
         action={
           <Link
@@ -122,7 +132,7 @@ export default function HomePage() {
         )}
       </Section>
 
-      <Section id="services" eyebrow="What I do" title="The kind of work I take on" className="border-t border-border">
+      <Section id="services" eyebrow="What I do" title="Where I'm strongest" className="border-t border-border">
         <ul className="grid gap-5 sm:grid-cols-2">
           {services.map((s) => (
             <li key={s.title} className="reveal">

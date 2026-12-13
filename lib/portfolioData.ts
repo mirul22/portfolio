@@ -54,32 +54,57 @@ export const about = {
   seeking:
     'Senior or lead roles in full-stack, backend, applied AI, or forward-deployed engineering. Malaysia, remote, or overseas, including US hours.',
   bio: [
-    "Software engineer in Malaysia with 9 years of shipping production systems, now focused on AI and LLM products. I co-founded Certava, an AI tool that shows companies how close they are to ISO 9001, 14001 and 45001, backed by about RM100k from Cradle Fund. On my own I built KatalogKu, a WhatsApp ordering catalog used by 162 sellers with RM18k+ in sales, and Kirabaki, a Malay WhatsApp bot that turns texts, receipt photos and voice notes into bookkeeping. I built backend services and AI automation, including MCP, for Vorto until December 2026. Before that I spent years on government and enterprise systems, from SKMM's online exams to a passport and visa system used at 7 Myanmar embassies.",
-    'Today I am Technical Co-Founder of Certava, an ISO intelligence platform. At Vorto, from June 2024 to December 2026, I made more than 2,100 code contributions on a real-time logistics platform.',
+    "Full-stack and AI engineer in Malaysia with 9 years of shipping production systems, now focused on Go backends and the AI agents that run on them. At Vorto, until December 2026, I worked on the Go backend of a trucking and logistics platform and built 31 MCP tools that let LLM agents act on it. I co-founded Certava, an AI tool that shows companies how close they are to ISO 9001, 14001 and 45001, backed by about RM100k from Cradle Fund. On my own I built KatalogKu, a WhatsApp ordering catalog used by 162 sellers with RM18k+ in sales, and Kirabaki, a Malay WhatsApp bot that turns texts, receipt photos and voice notes into bookkeeping. Before that I spent years on government and enterprise systems, from SKMM's online exams to a passport and visa system used at 7 Myanmar embassies.",
+    "Today I am Technical Co-Founder of Certava, an ISO intelligence platform. At Vorto, from June 2024 to December 2026, I built a scheduled auto-dispatch job, the carrier KPI service and 31 tools on the company's Go MCP server, and closed about 80 access-control and hardening tickets across 9 services.",
     'Outside of that I build two products for small sellers in Malaysia who already do business on WhatsApp. Kirabaki is a WhatsApp bot in a pilot with KatalogKu sellers. An LLM turns Malay messages, receipt photos and voice notes into sales entries. KatalogKu is a free product catalog used by 162 Malaysian sellers, with 1,500+ products, 726 orders and RM18k+ in completed sales so far (Nov 2026).',
-    'Most of my work is in Go, TypeScript and PHP. The AI work is the Certava clause mapping and gap reports, and Kirabaki parsing sales from WhatsApp. I care about reliability and getting the data right.',
+    'Most of my work is in Go, TypeScript and PHP. The AI work is the MCP tools at Vorto, the Certava clause mapping and gap reports, and Kirabaki parsing sales from WhatsApp. I care about reliability and getting the data right.',
   ],
 };
 
+// Vorto employer work, described as patterns only. Every number comes from the Dec 2026 resume.
+export const vortoHighlights: Service[] = [
+  {
+    title: '31 MCP tools for LLM agents',
+    description:
+      "Built 31 tools on the company's Go MCP server, each with a validated JSON schema, so LLM agents can look up and update loads, stops, facilities, driver shifts and invoicing.",
+  },
+  {
+    title: 'Auto-dispatch that replaced manual work',
+    description:
+      'A scheduled job that runs every minute, region by region, with a lock so only one instance runs. It checks 10 rules, from hours of service to trailer type, and assigns preload orders to drivers before their next shift.',
+  },
+  {
+    title: 'Carrier KPI service',
+    description:
+      'Built 19 of its 20 public metrics, such as revenue, missed revenue, on-time performance and turn rate, plus the endpoints behind the carrier dashboard.',
+  },
+  {
+    title: 'Security hardening across 9 services',
+    description:
+      'Closed about 80 access-control and hardening tickets from October to December 2026: ownership checks on routes, secret handling, log redaction, request limits and concurrency fixes.',
+  },
+];
+
 export const services: Service[] = [
   {
-    title: 'AI and LLM products',
+    title: 'Go backends and APIs',
     description:
-      'Certava uses Gemini and OpenAI to map uploaded policies to ISO clauses and write gap reports, SOP drafts and risk register entries. Kirabaki uses an LLM to turn Malay WhatsApp messages, receipt photos and voice notes into sales entries.',
+      'Services, scheduled jobs, webhooks and integrations in Go, Node.js or PHP and Laravel, on PostgreSQL. Built for real operations: dispatch, billing and reporting.',
   },
   {
-    title: 'Full-stack web apps',
+    title: 'AI agents and MCP tools',
     description:
-      'Next.js and React on the front, Go or Node on the back, MongoDB or PostgreSQL for data. I also do the parts around it: auth, Stripe billing, email reports.',
+      'Tools with validated schemas that let LLM agents read and change real business data, like the 31 MCP tools I built at Vorto.',
   },
   {
-    title: 'Hosting on Vercel and Cloudflare',
-    description: 'KatalogKu runs on Vercel with product photos in Cloudflare R2. This site is fully static on Vercel.',
+    title: 'LLM products',
+    description:
+      'Certava uses Gemini and OpenAI to map uploaded policies to ISO clauses and write gap reports. Kirabaki uses an LLM to turn Malay WhatsApp messages, receipt photos and voice notes into sales entries.',
   },
   {
-    title: 'WhatsApp tools for small sellers',
+    title: 'Full-stack product engineering',
     description:
-      'KatalogKu sends customer orders to the seller on WhatsApp. Kirabaki, in a pilot with KatalogKu sellers, turns Malay messages, receipt photos and voice notes into sales entries.',
+      'Next.js and React on the front, Go or Node on the back. I own the parts around it too: auth, Stripe billing, email reports and deployment.',
   },
 ];
 
@@ -100,6 +125,8 @@ export const experience: ExperienceItem[] = [
     title: 'Technical Co-Founder',
     company: 'Certava',
     companyUrl: 'https://certava.ai',
+    // TODO(owner): the Dec 2026 resume says "2026 – Present" but this site says 2024. Confirm the start year and make
+    // both match (also `timeline` in lib/work.ts).
     date: '2024 – Present',
     bullets: [
       'Co-founded an ISO compliance and gap analysis platform. I handle the engineering. Secured about RM100k in Cradle Fund funding.',
@@ -114,9 +141,11 @@ export const experience: ExperienceItem[] = [
     date: 'Jun 2024 – Dec 2026',
     type: 'Full-time',
     bullets: [
-      'Built backend services and AI automation, including MCP, for a real-time logistics platform. 2,100+ contributions.',
-      'Designed backend microservices to make the system more resilient and keep data consistent.',
-      'Worked with other teams on continuous deployment.',
+      'Worked on the Go and PostgreSQL backend of a trucking and logistics platform used by drivers, dispatchers, carriers, operations and billing teams.',
+      'Built a scheduled auto-dispatch job that runs every minute, region by region, with a lock so only one instance runs. It checks 10 rules and assigns preload orders to drivers before their next shift.',
+      "Created 31 tools on the company's Go MCP server, each with a validated JSON schema, so LLM agents can look up and update loads, stops, facilities, driver shifts and invoicing.",
+      'Built the carrier KPI service (19 of its 20 public metrics) and the endpoints behind the carrier dashboard.',
+      'Closed about 80 access-control and hardening tickets across 9 services (October to December 2026).',
     ],
   },
   {
@@ -237,7 +266,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       'Gemini and OpenAI clause mapping and gap reports (Certava)',
       'LLM parsing of Malay WhatsApp messages, receipt photos and voice notes into sales entries (Kirabaki)',
-      'MCP and AI automation (Vorto)',
+      '31 MCP tools for LLM agents on a Go MCP server (Vorto)',
     ],
   },
   {

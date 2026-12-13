@@ -14,7 +14,7 @@ import { siteConfig } from '@/lib/site';
 export const metadata = pageMetadata({
   title: 'About',
   description:
-    'About Amirul Ikmal: software engineer in Malaysia since 2017 who builds LLM products. Technical Co-Founder of Certava, builder of Kirabaki and KatalogKu. Skills, work history and education.',
+    'About Amirul Ikmal: full-stack and AI engineer in Malaysia since 2017 who builds Go backends and AI agents. Technical Co-Founder of Certava, builder of Kirabaki and KatalogKu. Skills, work history and education.',
   path: '/about',
   type: 'profile',
 });

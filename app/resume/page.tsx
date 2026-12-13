@@ -10,7 +10,7 @@ import { caseStudies } from '@/lib/work';
 export const metadata = pageMetadata({
   title: 'Resume',
   description:
-    'Resume of Amirul Ikmal, a software engineer in Malaysia since 2017 and Technical Co-Founder of Certava.',
+    'Resume of Amirul Ikmal, a full-stack and AI engineer in Malaysia since 2017 and Technical Co-Founder of Certava.',
   path: '/resume',
 });
 
