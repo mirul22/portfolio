@@ -52,12 +52,12 @@ export const about = {
   availability: 'Open to new opportunities',
   // Shown with availability on the home page, contact page, resume and call-to-action.
   seeking:
-    'Senior full-stack, backend or applied AI engineering roles. Remote, Malaysia, or relocating to the Netherlands or elsewhere in the EU with visa sponsorship. Available immediately.',
+    'Senior full-stack, backend or applied AI engineering roles. Remote, Malaysia, or relocating to Singapore, the Netherlands, Germany, the UK or Ireland with visa sponsorship. Available immediately (last day at Vorto: 7 December 2026).',
   // Answers the "will he leave to run his company?" question up front. Confirmed by owner, 13 Dec 2026.
   founderNote:
     'Certava is a part-time role, 8 to 12 hours a week outside work hours. I am looking for a full-time team to build with.',
   bio: [
-    "Full-stack and AI engineer in Malaysia with 9 years of shipping production systems, now focused on Go backends and the AI agents that run on them. At Vorto, until December 2026, I worked on the Go backend of a trucking and logistics platform and built 31 MCP tools that let LLM agents act on it. I co-founded Certava, an AI tool that shows companies how close they are to ISO 9001, 14001 and 45001, backed by about RM100k from Cradle Fund. On my own I built KatalogKu, a WhatsApp ordering catalog used by 162 sellers with RM18k+ in sales, and Kirabaki, a Malay WhatsApp bot that turns texts, receipt photos and voice notes into bookkeeping. Before that I spent years on government and enterprise systems, from SKMM's online exams to a passport and visa system used at 7 Myanmar embassies.",
+    "Full-stack and AI engineer in Malaysia with 9 years of shipping production systems, now focused on Go backends and the AI agents that run on them. At Vorto, until 7 December 2026, I worked on the Go backend of a trucking and logistics platform and built 31 MCP tools that let LLM agents act on it. I co-founded Certava, an AI tool that shows companies how close they are to ISO 9001, 14001 and 45001, backed by about RM100k from Cradle Fund. On my own I built KatalogKu, a WhatsApp ordering catalog used by 162 sellers with RM18k+ in sales, and Kirabaki, a Malay WhatsApp bot that turns texts, receipt photos and voice notes into bookkeeping. Before that I spent years on government and enterprise systems, from SKMM's online exams to a passport and visa system used at 7 Myanmar embassies, and I have led a team of 3 to 6 developers and reviewed code for 2 to 4 more. Available immediately.",
     "Today I am Technical Co-Founder of Certava, an ISO intelligence platform. At Vorto, from June 2024 to December 2026, I built a scheduled auto-dispatch job, the carrier KPI service and 31 tools on the company's Go MCP server, and closed about 80 access-control and hardening tickets across 9 services. My role was affected by a restructuring in December 2026.",
     'Outside of that I build two products for small sellers in Malaysia who already do business on WhatsApp. Kirabaki is a WhatsApp bot in a pilot with KatalogKu sellers. An LLM turns Malay messages, receipt photos and voice notes into sales entries. KatalogKu is a free product catalog used by 162 Malaysian sellers, with 1,500+ products, 726 orders and RM18k+ in completed sales so far (Nov 2026).',
     'Most of my work is in Go, TypeScript and PHP. The AI work is the MCP tools at Vorto, the Certava clause mapping and gap reports, and Kirabaki parsing sales from WhatsApp. I care about reliability and getting the data right.',
@@ -145,7 +145,7 @@ export const experience: ExperienceItem[] = [
     type: 'Full-time',
     bullets: [
       'Worked on the Go and PostgreSQL backend of a trucking and logistics platform used by drivers, dispatchers, carriers, operations and billing teams.',
-      'Built a scheduled auto-dispatch job that runs every minute, region by region, with a lock so only one instance runs. It checks 10 rules and assigns preload orders to drivers before their next shift.',
+      "Built Vorto's auto-dispatch job (Go, PostgreSQL): every minute it checks 10 assignment rules region by region under a single-instance lock and assigns preload orders to drivers before their next shift, so dispatchers start each shift with loads already matched.",
       "Created 31 tools on the company's Go MCP server, each with a validated JSON schema, so LLM agents can look up and update loads, stops, facilities, driver shifts and invoicing.",
       'Built the carrier KPI service (19 of its 20 public metrics) and the endpoints behind the carrier dashboard.',
       'Closed about 80 access-control and hardening tickets across 9 services (October to December 2026).',
@@ -291,6 +291,8 @@ export const skillGroups: SkillGroup[] = [
       'PHP and Laravel',
       'C# and ASP.NET',
       'Java',
+      // Owner, 18 Dec 2026: Python for scripts and tools only, no production Python.
+      'Python (scripting and tooling)',
       'Mobile: React Native, Swift, Java (Android)',
     ],
   },
