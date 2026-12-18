@@ -24,7 +24,11 @@ export const metadata: Metadata = {
 // Only numbers that can be traced to lib/portfolioData.ts (vortoHighlights, about) and lib/work.ts.
 const proof = [
   { value: '31', label: 'MCP tools for LLM agents', detail: "On Vorto's Go MCP server, each with a validated schema" },
-  { value: '~80', label: 'Security fixes shipped', detail: 'Access-control and hardening across 9 services at Vorto' },
+  {
+    value: '60+',
+    label: 'Security fixes merged',
+    detail: 'Access-control and hardening work at Vorto (Oct to Dec 2026)',
+  },
   { value: '162', label: 'Sellers on KatalogKu', detail: '726 orders and RM18k+ in completed sales (Nov 2026)' },
   { value: 'RM100k', label: 'Cradle Fund backing', detail: 'For Certava, where I lead engineering' },
 ];

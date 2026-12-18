@@ -301,10 +301,10 @@ export const caseStudies: CaseStudy[] = [
     ],
     myRole: [
       'Software engineer on a remote team, working US hours from Malaysia. We reviewed each other’s code as peers.',
-      'I built the auto-dispatch job, 19 of the 20 public metrics in the carrier KPI service, 31 tools on the Go MCP server and 3 fraud checks in the load-audit service. From October to December 2026 I closed about 80 access-control and hardening tickets across 9 services.',
+      'I built the auto-dispatch job, 19 of the 20 public metrics in the carrier KPI service, 31 tools on the Go MCP server and 3 fraud checks in the load-audit service. From October to December 2026 I worked on about 80 access-control and hardening tickets across 9 services, with 60+ merged.',
     ],
     approach: [
-      'Auto-dispatch is a scheduled job that runs every minute, region by region. It checks 10 rules for each order: the driver is not paused or banned, has a shift tomorrow, matches the hitch region, has hours of service left, can cover mine travel time plus a buffer, and has the right trailer type and experience, and the site has storage room and an available PO. Orders that cannot be placed are cancelled automatically, with history and ban tables behind it.',
+      'Auto-dispatch is a scheduled job that runs every few minutes across all regions. It checks 10 rules for each order: the driver is not paused or banned, has a shift tomorrow, matches the hitch region, has hours of service left, can cover mine travel time plus a buffer, and has the right trailer type and experience, and the site has storage room and an available PO. Orders that cannot be placed are cancelled automatically, with history and ban tables behind it.',
       'Each MCP tool has a validated JSON schema, so an LLM agent can look up and update loads, stops, facilities, driver shifts and invoicing. The 31 tools cover logistics, dispatch, TMS, maintenance, NetSuite, auto-dispatch and utilities.',
       'The carrier KPI service reports revenue, missed revenue, on-time performance, turn rate and rejected loads to the carrier dashboard.',
       'The fraud checks flag duplicate site-visit timestamps, loads with no OCR result on the bill-of-lading image, and drivers with too many recent completed loads.',
@@ -322,8 +322,8 @@ export const caseStudies: CaseStudy[] = [
         tradeoff: 'More work per tool, but a malformed agent call is rejected before it reaches the data.',
       },
       {
-        choice: 'Auto-dispatch runs every minute, one region at a time, behind a lock so only one instance runs.',
-        tradeoff: 'An order can wait for the next run, but two runs never assign the same order.',
+        choice: 'Auto-dispatch runs every few minutes behind a Redis lock, so only one instance starts a run.',
+        tradeoff: 'An order can wait a few minutes for the next run, but instances do not start competing runs.',
       },
       {
         choice: 'Orders that cannot be placed are cancelled automatically and recorded.',
@@ -335,7 +335,7 @@ export const caseStudies: CaseStudy[] = [
       { value: '31', label: 'MCP tools for LLM agents' },
       { value: '10', label: 'Rules checked per dispatch' },
       { value: '19 of 20', label: 'Carrier KPI metrics built' },
-      { value: 'About 80', label: 'Hardening tickets closed' },
+      { value: '60+', label: 'Hardening tickets merged' },
     ],
     next: [],
     audience: 'Drivers, dispatchers, carriers, operations and billing teams',
